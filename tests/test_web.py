@@ -33,6 +33,18 @@ OTROS_JUEGOS = ["Super Cobra", "Frogger", "Time Pilot", "Pippols",
                 "Temptations", "Stardust", "Mahjong", "F-1 Spirit",
                 "Ale Hop", "Colt 36", "supercobra", "frogger", "timepilot"]
 
+# La seccion del codigo compartido con los otros Konami de la serie los
+# nombra a proposito: la escribe pon_en_webs.py, de MSX-disassembly-database.
+_COMPARTIDO = re.compile(
+    r"(?:^## |<h2[^>]*>)(?:Code shared with other Konami cartridges|"
+    r"C\u00f3digo compartido con otros cartuchos de Konami)"
+    r".*?(?=^## |<h2|</main>|<footer|\Z)", re.S | re.M)
+
+
+def sin_compartido(texto):
+    """El texto sin la seccion del codigo compartido."""
+    return _COMPARTIDO.sub("", texto)
+
 
 def lee(p):
     with open(p, encoding="utf-8") as f:
@@ -65,7 +77,7 @@ class TestWeb(unittest.TestCase):
     def test_las_paginas_no_hablan_de_otro_juego(self):
         """La documentacion no se apoya en los proyectos anteriores."""
         for p in paginas():
-            t = lee(p)
+            t = sin_compartido(lee(p))
             for j in OTROS_JUEGOS:
                 self.assertNotIn(j, t, "%s nombra a %s" % (os.path.basename(p), j))
 

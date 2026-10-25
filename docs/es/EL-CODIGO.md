@@ -174,3 +174,28 @@ memoria dinámica, que va cambiando solo, así que sirve de número al azar sin
 gastar nada. El cartucho se queda con su bit de abajo y con él le da la vuelta
 al bit 0 de la pendiente recién calculada: cada dirección sale con una unidad de
 ruido encima.
+
+## Código compartido con otros cartuchos de Konami
+
+Este desensamblado se ha comparado, instrucción por instrucción, con
+todos los demás de Konami de la serie. Cuenta un bloque cuando las
+mismas instrucciones, al menos seis desde una etiqueta hasta su `ret`
+o su salto sin condición, están en los dos cartuchos; las direcciones
+no se miran, porque cambian de un cartucho a otro. De los otros 57,
+**45** tienen al menos un bloque en común con este; estos son los
+que más comparten:
+
+| Cartucho | Bloques | Instrucciones | Por ejemplo (aquí = allí) |
+|---|---:|---:|---|
+| [Magical Tree](https://antxiko.github.io/MagicalTree-disassembly/es/) | 9 | 116 | `refresca_el_marcador` (0x47F1) = `pinta_el_marcador` |
+| [Cabbage Patch Kids](https://antxiko.github.io/CabbagePatchKids-disassembly/es/) | 8 | 97 | `pinta_el_numero_de_fase` (0x4833) = `PINTA_FASE` |
+| [Circus Charlie](https://antxiko.github.io/CircusCharlie-disassembly/es/) | 7 | 67 | `pinta_lista_formato_a` (0x472E) = `pinta_rotulo` |
+| [Athletic Land](https://antxiko.github.io/AthleticLand-disassembly/es/) | 6 | 111 | `paso_de_un_canal` (0x5C2B) = `SUENA_PASO` |
+| [Hyper Sports 1](https://antxiko.github.io/HyperSports1-disassembly/es/) | 6 | 76 | `pinta_el_numero_de_fase` (0x4833) = `PREPARA_TABLERO_42E5` |
+| [Monkey Academy](https://antxiko.github.io/MonkeyAcademy-disassembly/es/) | 6 | 105 | `paso_de_un_canal` (0x5C2B) = `SUENA_PASO` |
+| [Konami’s Mahjong Dojo](https://antxiko.github.io/KonamisMahjongDojo-disassembly/es/) | 5 | 55 | `despachador` (0x40A0) = `despacha_por_tabla` |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/es/) | 5 | 43 | `programa_los_registros_del_vdp` (0x46AD) = `carga_los_registros` |
+
+La matriz entera, los 58 cartuchos entre sí, está en
+[Las rutinas](https://antxiko.github.io/MSX-disassembly-database/es/LAS-RUTINAS.html) de la base de datos de la
+serie, con el método y el programa que la mide.

@@ -170,3 +170,28 @@ And at 0x5488 there is an `ld a,r`. The R register is the dynamic memory refresh
 counter, which changes on its own, so it serves as a random number for free. The
 cartridge keeps its low bit and uses it to flip bit 0 of the slope it has just
 computed: every direction comes out with one unit of noise on it.
+
+## Code shared with other Konami cartridges
+
+This disassembly has been compared, instruction by instruction, with
+every other Konami one in the series. A block counts when the same
+instructions, at least six of them from a label to its `ret` or its
+unconditional jump, are in both cartridges; the addresses are left
+aside, because they change from one cartridge to the next. Of the
+other 57, **45** have at least one block in common with this one;
+these are the ones that share the most:
+
+| Cartridge | Blocks | Instructions | For example (here = there) |
+|---|---:|---:|---|
+| [Magical Tree](https://antxiko.github.io/MagicalTree-disassembly/) | 9 | 116 | `refresca_el_marcador` (0x47F1) = `pinta_el_marcador` |
+| [Cabbage Patch Kids](https://antxiko.github.io/CabbagePatchKids-disassembly/) | 8 | 97 | `pinta_el_numero_de_fase` (0x4833) = `PINTA_FASE` |
+| [Circus Charlie](https://antxiko.github.io/CircusCharlie-disassembly/) | 7 | 67 | `pinta_lista_formato_a` (0x472E) = `pinta_rotulo` |
+| [Athletic Land](https://antxiko.github.io/AthleticLand-disassembly/) | 6 | 111 | `paso_de_un_canal` (0x5C2B) = `SUENA_PASO` |
+| [Hyper Sports 1](https://antxiko.github.io/HyperSports1-disassembly/) | 6 | 76 | `pinta_el_numero_de_fase` (0x4833) = `PREPARA_TABLERO_42E5` |
+| [Monkey Academy](https://antxiko.github.io/MonkeyAcademy-disassembly/) | 6 | 105 | `paso_de_un_canal` (0x5C2B) = `SUENA_PASO` |
+| [Konami’s Mahjong Dojo](https://antxiko.github.io/KonamisMahjongDojo-disassembly/) | 5 | 55 | `despachador` (0x40A0) = `despacha_por_tabla` |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/) | 5 | 43 | `programa_los_registros_del_vdp` (0x46AD) = `carga_los_registros` |
+
+The whole matrix, the 58 cartridges against each other, is on
+[The routines](https://antxiko.github.io/MSX-disassembly-database/THE-ROUTINES.html) in the series database, along
+with the method and the program that measures it.
