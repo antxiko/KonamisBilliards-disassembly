@@ -18,12 +18,7 @@ REPO = "KonamisBilliards-disassembly"
 CODIGO, DATOS = 5343, 11041
 
 # Las seis parejas de documento, en los dos idiomas.
-PAREJAS = [("GETTING-STARTED", "EMPEZAR"),
-           ("THE-GAME", "EL-JUEGO"),
-           ("THE-CARTRIDGE", "EL-CARTUCHO"),
-           ("THE-CODE", "EL-CODIGO"),
-           ("FINDINGS", "HALLAZGOS"),
-           ("OPEN-QUESTIONS", "PREGUNTAS-ABIERTAS")]
+PAREJAS = [('THE-GAME', 'EL-JUEGO'), ('THE-PICTURES', 'LAS-IMAGENES'), ('THE-MUSIC', 'LA-MUSICA'), ('CURIOSITIES', 'CURIOSIDADES'), ('UNDER-THE-HOOD', 'POR-DENTRO')]
 
 # Los demas juegos de la serie. Ninguno pinta nada en esta web: este cartucho
 # no comparte codigo con ellos y la documentacion no se apoya en los otros
@@ -84,14 +79,14 @@ class TestWeb(unittest.TestCase):
     def test_las_herramientas_de_la_web_no_hablan_de_otro_juego(self):
         """El pie, el titulo de pestana y los textos de la portada se copian
         del proyecto anterior y se quedan con su nombre."""
-        for h in ("md2html.py", "make_web.py", "graficos.py"):
+        for h in ("contenido_web.py", "contenido_web.py", "graficos.py"):
             t = lee(os.path.join(RAIZ, "tools", h))
             for j in OTROS_JUEGOS:
                 self.assertNotIn(j, t, "tools/%s nombra a %s" % (h, j))
 
     def test_los_enlaces_al_repositorio_son_a_ESTE_repositorio(self):
         """La constante REPO de md2html.py viaja al copiar la herramienta."""
-        t = lee(os.path.join(RAIZ, "tools", "md2html.py"))
+        t = lee(os.path.join(RAIZ, "tools", "contenido_web.py"))
         urls = re.findall(r"https://github\.com/antxiko/([A-Za-z0-9._-]+)", t)
         self.assertTrue(urls, "md2html.py no declara ninguna URL de repositorio")
         for u in urls:
@@ -100,7 +95,7 @@ class TestWeb(unittest.TestCase):
     def test_las_dos_portadas_publican_las_cifras_del_arbol(self):
         """Las cifras de la portada viven en make_web.py, no en el markdown:
         al corregir una hay que tocar tambien ahi."""
-        t = lee(os.path.join(RAIZ, "tools", "make_web.py"))
+        t = lee(os.path.join(RAIZ, "tools", "contenido_web.py"))
         self.assertIn("CODIGO = %d" % CODIGO, t)
         self.assertIn("DATOS = %d" % DATOS, t)
         self.assertEqual(CODIGO + DATOS, 0x4000, "las cifras no suman los 16 KB")
@@ -135,15 +130,18 @@ class TestWeb(unittest.TestCase):
                                 % (os.path.basename(p), img))
 
     def test_el_menu_no_apunta_a_paginas_que_no_existen(self):
-        """En cuanto el menu lista una pagina de mas, TODAS las paginas del
-        sitio salen con un enlace roto."""
-        t = lee(os.path.join(RAIZ, "tools", "md2html.py"))
-        for nav, carpeta in (("NAV_EN", DOCS), ("NAV_ES", ES)):
-            i = t.index(nav)
-            bloque = t[i:t.index("]", i)]
-            for h in re.findall(r'\("([A-Z-]+\.html)"', bloque):
-                self.assertTrue(os.path.exists(os.path.join(carpeta, h[:-5] + ".md")),
-                                "%s lista %s y no hay markdown" % (nav, h))
+        """Las paginas de contenido_web.PAGINAS, en un .md por idioma."""
+        import sys
+        _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        DOCS = os.path.join(_R, "docs")
+        sys.path.insert(0, os.path.join(_R, "tools"))
+        import contenido_web as _C
+        for b in _C.PAGINAS:
+            for p in b:
+                self.assertTrue(os.path.exists(os.path.join(DOCS, p[0][:-5] + ".md")), p[0])
+                self.assertTrue(os.path.exists(os.path.join(DOCS, "es", p[1][:-5] + ".md")), p[1])
+        for carpeta in (DOCS, os.path.join(DOCS, "es")):
+            self.assertTrue(os.path.exists(os.path.join(carpeta, "index.html")))
 
     def test_los_readme_publican_las_mismas_cifras(self):
         """Los README se quedan con la cifra vieja cuando se corrige la web."""

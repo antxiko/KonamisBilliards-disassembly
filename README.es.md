@@ -74,7 +74,7 @@ se han entendido: si la lectura estuviera mal, saldría ruido.
 Nada de esto se ha visto corriendo en un emulador ni en una máquina real. Lo que
 sí se ha comprobado —la raíz cuadrada sobre sus 65.536 entradas, el reparto de
 teclas simulado, las cuatro tablas trigonométricas contra su fórmula— está dicho
-en [la página de preguntas abiertas](docs/es/PREGUNTAS-ABIERTAS.md), junto con lo
+en [la página de preguntas abiertas](docs/es/CURIOSIDADES.md), junto con lo
 que queda por saber.
 
 ## Licencia y atribución

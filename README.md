@@ -75,7 +75,7 @@ have been understood: if the reading were wrong, noise would come out.
 None of this has been seen running on an emulator or on real hardware. What has
 been checked — the square root over all 65,536 inputs, the key mapping by
 simulation, the four trigonometric tables against their formula — is set out on
-[the open questions page](docs/OPEN-QUESTIONS.md), along with what is left to
+[the open questions page](docs/CURIOSITIES.md), along with what is left to
 find out.
 
 ## Licence and attribution
